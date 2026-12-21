@@ -1,0 +1,22 @@
+name: Portfolio Structure Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Python
+        run: python --version
+      - name: Check essential files
+        run: |
+          test -f README.md
+          test -f .gitignore
+          test -d "01-Learning & Experiments"
+          test -d "02-Professional Projects"
+          test -d "03-Engineering Knowledge Base"

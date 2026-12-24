@@ -177,3 +177,27 @@ python-coding-agent/
 | File / Directory | Responsibility |
 |---|---|
 | `.env` | Stores environment-specific configuration such as
+
+
+## Project Structure and File Responsibilities
+
+The project follows a modular architecture that separates LLM integration, tool definitions, and actual file-management operations.
+
+Each Python module has a specific responsibility:
+
+| File | Responsibility |
+|---|---|
+| `file_operations.py` | Contains the actual Python implementations of file-management operations, such as path validation, file discovery, file reading, code searching, and file creation. |
+| `tools.py` | Defines tool schemas compatible with Ollama using the Chat Completions function-calling format and maintains the tool execution registry. |
+| `tools_openai.py` | Defines tool schemas compatible with OpenAI's Responses API and maintains the tool execution registry. |
+| `main.py` | Implements the agent orchestration logic using Ollama and the locally hosted Qwen3 14B model. |
+| `main_openai.py` | Implements the agent orchestration logic using OpenAI models and the OpenAI Responses API. |
+
+### Architectural Design Principles
+
+- **Separation of Concerns:** Keeps file-management logic separate from LLM integration and orchestration.
+- **Code Reusability:** Both Ollama and OpenAI agents reuse the same Python file-management implementations through `file_operations.py`.
+- **Provider Independence:** Each LLM provider has its own tool definitions, allowing provider-specific function-calling formats.
+- **Modularity and Extensibility:** New tools and LLM providers can be integrated without duplicating existing business logic.
+
+**Key Architectural Principle:** The LLM determines which action needs to be performed, the tool definitions describe the available capabilities, and the Python functions execute the actual operations.

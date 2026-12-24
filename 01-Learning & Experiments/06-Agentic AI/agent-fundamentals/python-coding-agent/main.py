@@ -53,7 +53,7 @@ load_dotenv()
 # This allows switching between supported models
 # without changing the application code.
 
-MODEL = os.getenv("OPENAI_MODEL", "qwen3:14b")
+MODEL = os.getenv("OLLAMA_MODEL", "qwen3:14b")
 
 
 # =========================================================
@@ -81,7 +81,7 @@ client = OpenAI(
         "OPENAI_BASE_URL",
         "http://localhost:11434/v1"
     ),
-    api_key=os.getenv("OPENAI_API_KEY", "ollama")
+    api_key=os.getenv("OLLAMA_API_KEY", "ollama")
 )
 
 
